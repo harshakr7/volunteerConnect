@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About VolunteerConnect</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #2E7D32;
+            --accent: #8BC34A;
+            --light: #F1F8E9;
+            --dark: #1B5E20;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1527525443983-6e60c75fff46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2000&q=80') center/cover;
+            height: 400px;
+        }
+        
+        .mission-card {
+            border-top: 5px solid var(--primary);
+        }
+        
+        .team-member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar bg-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-hands-helping text-green-600 text-2xl"></i>
+                <span class="text-xl font-bold text-green-600">VolunteerConnect</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-700 hover:text-green-600">Home</a>
+                <a href="opportunities.html" class="text-gray-700 hover:text-green-600">Opportunities</a>
+                <a href="organizations.html" class="text-gray-700 hover:text-green-600">Organizations</a>
+                <a href="about.html" class="text-gray-700 hover:text-green-600 font-semibold">About</a>
+            </div>
+            
+            <div class="flex space-x-4">
+                <a href="login.html" class="px-4 py-2 text-green-600 border border-green-600 rounded hover:bg-green-50 transition">Login</a>
+                <a href="register.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Register</a>
+            </div>
+            
+            <button class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero flex items-center justify-center text-white">
+        <div class="text-center px-4">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">About VolunteerConnect</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Connecting passionate volunteers with meaningful opportunities to create positive change</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6">Our Story</h2>
+                <p class="text-gray-600 mb-6">
+                    VolunteerConnect was founded in 2023 with a simple yet powerful vision: to bridge the gap between volunteers seeking meaningful opportunities and NGOs in need of passionate support. What began as a small platform has grown into a thriving community connecting thousands of volunteers with hundreds of organizations worldwide.
+                </p>
+                <p class="text-gray-600">
+                    Our journey has been fueled by the belief that everyone has something valuable to contribute, and every NGO deserves access to the talent and enthusiasm that can help them achieve their mission.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Our Mission & Values</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="mission-card bg-white p-6 rounded-lg shadow-sm">
+                    <div class="text-green-600 text-4xl mb-4">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Mission</h3>
+                    <p class="text-gray-600">To empower NGOs and volunteers by creating meaningful connections that drive social impact and community development.</p>
+                </div>
+                
+                <div class="mission-card bg-white p-6 rounded-lg shadow-sm">
+                    <div class="text-green-600 text-4xl mb-4">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Vision</h3>
+                    <p class="text-gray-600">A world where every volunteer finds their perfect opportunity to contribute, and every NGO has access to the support they need to thrive.</p>
+                </div>
+                
+                <div class="mission-card bg-white p-6 rounded-lg shadow-sm">
+                    <div class="text-green-600 text-4xl mb-4">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Values</h3>
+                    <p class="text-gray-600">Integrity, Community, Impact, Inclusivity, and Innovation guide everything we do at VolunteerConnect.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Our Impact</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-center mb-12">
+                <div>
+                    <p class="text-4xl font-bold text-green-600 mb-2">5,000+</p>
+                    <p class="text-gray-600">Volunteers Connected</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-green-600 mb-2">300+</p>
+                    <p class="text-gray-600">Partner Organizations</p>
+                </div>
+                <div>
+                    <p class="text-4xl font-bold text-green-600 mb-2">50+</p>
+                    <p class="text-gray-600">Countries Represented</p>
+                </div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-green-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Success Stories</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <p class="text-gray-600 mb-2">"Through VolunteerConnect, we found 15 dedicated volunteers who helped us build a school in rural Kenya. The platform made it easy to connect with passionate individuals who shared our vision."</p>
+                            <p class="font-medium">- Sarah Johnson, Education for All</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-600 mb-2">"As a recent graduate, I wanted to use my skills to make a difference. VolunteerConnect helped me find the perfect environmental conservation project where I could apply my knowledge while learning from experts."</p>
+                            <p class="font-medium">- Michael Chen, Volunteer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Meet Our Team</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="team-member-card bg-white p-6 rounded-lg shadow-sm text-center transition">
+                    <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Team member" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-1">Alex Johnson</h3>
+                    <p class="text-green-600 mb-3">Founder & CEO</p>
+                    <p class="text-gray-600">With a background in social work and technology, Alex envisioned a platform that could bridge the gap between volunteers and NGOs.</p>
+                </div>
+                
+                <div class="team-member-card bg-white p-6 rounded-lg shadow-sm text-center transition">
+                    <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Team member" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-1">Maria Garcia</h3>
+                    <p class="text-green-600 mb-3">Director of Partnerships</p>
+                    <p class="text-gray-600">Maria builds relationships with NGOs worldwide to ensure we have diverse opportunities for our volunteer community.</p>
+                </div>
+                
+                <div class="team-member-card bg-white p-6 rounded-lg shadow-sm text-center transition">
+                    <div class="w-32 h-32 rounded-full bg-gray-200 mx-auto mb-4 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Team member" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-semibold mb-1">David Kim</h3>
+                    <p class="text-green-600 mb-3">Head of Technology</p>
+                    <p class="text-gray-600">David leads our tech team in creating an intuitive platform that makes volunteering accessible to everyone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-green-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to Make a Difference?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join our growing community of volunteers and organizations creating positive change worldwide.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="register.html" class="px-6 py-3 bg-white text-green-600 font-medium rounded-lg hover:bg-gray-100 transition">Sign Up as Volunteer</a>
+                <a href="register.html" class="px-6 py-3 border border-white text-white font-medium rounded-lg hover:bg-green-700 transition">Register Your NGO</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-hands-helping text-green-600 text-2xl"></i>
+                        <span class="text-xl font-bold">VolunteerConnect</span>
+                    </div>
+                    <p class="text-gray-400">Connecting passionate volunteers with meaningful opportunities to create positive change.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="opportunities.html" class="text-gray-400 hover:text-white transition">Opportunities</a></li>
+                        <li><a href="organizations.html" class="text-gray-400 hover:text-white transition">Organizations</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white transition">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2"></i>
+                            <span>123 Volunteer Street, Social City 10101</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-phone mt-1 mr-2"></i>
+                            <span>(123) 456-7890</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2"></i>
+                            <span>contact@volunteerconnect.org</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 VolunteerConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Toggle mobile menu
+        document.querySelector('.md\\:hidden').addEventListener('click', function() {
+            const nav = document.querySelector('.md\\:flex.space-x-6');
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-16');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('shadow-md');
+        });
+    </script><script>
+document.addEventListener("DOMContentLoaded", () => {
+  const userId = localStorage.getItem("userId");
+  const userType = localStorage.getItem("userType");
+  const navLinks = document.querySelector(".flex.space-x-4");
+
+  if (userId && userType && navLinks) {
+    let dashboardPage = userType === "ngo" ? "ngo.html" : "volunteer.html";
+    navLinks.innerHTML = `
+      <a href="${dashboardPage}" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Dashboard</a>
+      <button id="logoutBtn" class="px-4 py-2 text-red-600 border border-red-600 rounded hover:bg-red-50 transition">Logout</button>
+    `;
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("userId");
+      localStorage.removeItem("userType");
+      window.location.href = "login.html";
+    });
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolunteerConnect - Organizations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #2E7D32;
+            --accent: #8BC34A;
+            --light: #F1F8E9;
+            --dark: #1B5E20;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .tag {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar bg-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-hands-helping text-green-600 text-2xl"></i>
+                <span class="text-xl font-bold text-green-600">VolunteerConnect</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-700 hover:text-green-600">Home</a>
+                <a href="opportunities.html" class="text-gray-700 hover:text-green-600">Opportunities</a>
+                <a href="organizations.html" class="text-green-600 font-semibold">Organizations</a>
+                <a href="about.html" class="text-gray-700 hover:text-green-600">About</a>
+            </div>
+            
+            <div class="flex space-x-4">
+                <a href="login.html" class="px-4 py-2 text-green-600 border border-green-600 rounded hover:bg-green-50 transition">Login</a>
+                <a href="register.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Register</a>
+            </div>
+            
+            <button class="md:hidden text-gray-700 focus:outline-none" id="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Featured NGOs Section -->
+    <section class="py-16 bg-white" id="organizations-section">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Featured NGOs</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- NGO Card 1 -->
+                <div class="card bg-gray-50 p-6 rounded-lg text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-white shadow-md">
+                        <img src="https://placehold.co/200x200" alt="Logo of Education for All organization featuring open book with green accent colors" />
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Education for All</h3>
+                    <p class="text-gray-600 mb-4">Providing quality education to underserved communities worldwide.</p>
+                    <div class="flex justify-center space-x-2 mb-4">
+                        <span class="tag px-2 py-1 text-xs rounded">Education</span>
+                        <span class="tag px-2 py-1 text-xs rounded">Children</span>
+                    </div>
+                    <a href="#view" class="inline-block px-4 py-2 text-green-600 border border-green-600 rounded hover:bg-green-50 transition">View Profile</a>
+                </div>
+                
+                <!-- NGO Card 2 -->
+                <div class="card bg-gray-50 p-6 rounded-lg text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-white shadow-md">
+                        <img src="https://placehold.co/200x200" alt="Logo of Green Earth Initiative featuring tree icon with blue and green color scheme" />
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Green Earth Initiative</h3>
+                    <p class="text-gray-600 mb-4">Environmental conservation and sustainability projects globally.</p>
+                    <div class="flex justify-center space-x-2 mb-4">
+                        <span class="tag px-2 py-1 text-xs rounded">Environment</span>
+                        <span class="tag px-2 py-1 text-xs rounded">Conservation</span>
+                    </div>
+                    <a href="#view" class="inline-block px-4 py-2 text-green-600 border border-green-600 rounded hover:bg-green-50 transition">View Profile</a>
+                </div>
+                
+                <!-- NGO Card 3 -->
+                <div class="card bg-gray-50 p-6 rounded-lg text-center">
+                    <div class="w-24 h-24 mx-auto mb-4 rounded-full overflow-hidden border-4 border-white shadow-md">
+                        <img src="https://placehold.co/200x200" alt="Logo of HealthBridge featuring red cross with bridge icon in neutral tones" />
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">HealthBridge</h3>
+                    <p class="text-gray-600 mb-4">Improving healthcare access in remote and impoverished areas.</p>
+                    <div class="flex justify-center space-x-2 mb-4">
+                        <span class="tag px-2 py-1 text-xs rounded">Health</span>
+                        <span class="tag px-2 py-1 text-xs rounded">Medical</span>
+                    </div>
+                    <a href="#view" class="inline-block px-4 py-2 text-green-600 border border-green-600 rounded hover:bg-green-50 transition">View Profile</a>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <a href="all-organizations.html" class="px-6 py-2 border border-green-600 text-green-600 rounded-lg hover:bg-green-50 transition">
+                    View All Organizations
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">VolunteerConnect</h3>
+                    <p class="text-gray-400">Connecting volunteers with meaningful opportunities to make a difference in communities worldwide.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#facebook" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#twitter" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#instagram" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#linkedin" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="opportunities.html" class="text-gray-400 hover:text-white">Opportunities</a></li>
+                        <li><a href="organizations.html" class="text-gray-400 hover:text-white">NGOs</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">For Volunteers</h4>
+                    <ul class="space-y-2">
+                        <li><a href="register.html" class="text-gray-400 hover:text-white">Register</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white">Login</a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-white">FAQs</a></li>
+                        <li><a href="testimonials.html" class="text-gray-400 hover:text-white">Testimonials</a></li>
+                        <li><a href="resources.html" class="text-gray-400 hover:text-white">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">For NGOs</h4>
+                    <ul class="space-y-2">
+                        <li><a href="register.html" class="text-gray-400 hover:text-white">Register NGO</a></li>
+                        <li><a href="post-opportunity.html" class="text-gray-400 hover:text-white">Post Opportunity</a></li>
+                        <li><a href="partnership.html" class="text-gray-400 hover:text-white">Partnership</a></li>
+                        <li><a href="resources-ngo.html" class="text-gray-400 hover:text-white">Resources</a></li>
+                        <li><a href="support.html" class="text-gray-400 hover:text-white">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2023 VolunteerConnect. All rights reserved.</p>
+                <div class="mt-4 md:mt-0">
+                    <a href="privacy.html" class="text-gray-400 hover:text-white text-sm mr-4">Privacy Policy</a>
+                    <a href="terms.html" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Toggle mobile menu
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const nav = document.querySelector('.md\\:flex.space-x-6');
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-16');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('shadow-md');
+        });
+
+        // Smooth scrolling for navigation links (if any internal anchors are used)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#') && targetId.length > 1) { // Only handle internal anchors
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+   
+async function loadOrganizations() {
+  const res = await fetch("http://localhost:5000/api/ngos");
+  const ngos = await res.json();
+  const container = document.querySelector("#organizations-section .grid");
+  container.innerHTML = "";
+  ngos.forEach(n => {
+    container.innerHTML += `
+      <div class="card bg-gray-50 p-6 rounded-lg text-center">
+        <h3 class="text-xl font-semibold mb-2">${n.ngo_name}</h3>
+        <p class="text-gray-600 mb-4">${n.description || "No description provided"}</p>
+        <a href="${n.website || "#"}" class="inline-block px-4 py-2 text-green-600 border border-green-600 rounded hover:bg-green-50 transition">
+          Visit Website
+        </a>
+      </div>
+    `;
+  });
+}
+loadOrganizations();
+</script><script>
+document.addEventListener("DOMContentLoaded", () => {
+  const userId = localStorage.getItem("userId");
+  const userType = localStorage.getItem("userType");
+  const navLinks = document.querySelector(".flex.space-x-4");
+
+  if (userId && userType && navLinks) {
+    let dashboardPage = userType === "ngo" ? "ngo.html" : "volunteer.html";
+    navLinks.innerHTML = `
+      <a href="${dashboardPage}" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Dashboard</a>
+      <button id="logoutBtn" class="px-4 py-2 text-red-600 border border-red-600 rounded hover:bg-red-50 transition">Logout</button>
+    `;
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("userId");
+      localStorage.removeItem("userType");
+      window.location.href = "login.html";
+    });
+  }
+});
+</script>
+
+
+</body>
+</html>

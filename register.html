@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolunteerConnect - Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #2E7D32;
+            --accent: #8BC34A;
+            --light: #F1F8E9;
+            --dark: #1B5E20;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .registration-container {
+            background-color: #ffffff;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            max-width: 900px; /* Wider for two columns */
+            margin: 3rem auto;
+            overflow: hidden; /* To contain inner grid */
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            transition: all 0.2s ease-in-out;
+        }
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.3); /* Green ring */
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .tab-button.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        .tab-button:not(.active) {
+            background-color: #e2e8f0; /* gray-200 */
+            color: #4a5568; /* gray-700 */
+        }
+        .tab-button:not(.active):hover {
+            background-color: #cbd5e0; /* gray-300 */
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar bg-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-hands-helping text-green-600 text-2xl"></i>
+                <span class="text-xl font-bold text-green-600">VolunteerConnect</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-700 hover:text-green-600">Home</a>
+                <a href="opportunities.html" class="text-gray-700 hover:text-green-600">Opportunities</a>
+                <a href="organizations.html" class="text-gray-700 hover:text-green-600">Organizations</a>
+                <a href="about.html" class="text-gray-700 hover:text-green-600">About</a>
+            </div>
+            
+            <div class="flex space-x-4">
+                <a href="login.html" class="px-4 py-2 text-green-600 border border-green-600 rounded hover:bg-green-50 transition">Login</a>
+                <a href="register.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition font-semibold">Register</a>
+            </div>
+            
+            <button class="md:hidden text-gray-700 focus:outline-none" id="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Registration Section -->
+    <section class="py-16 bg-gray-50 flex items-center justify-center">
+        <div class="registration-container">
+            <div class="grid md:grid-cols-2">
+                <div class="p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800 text-center">Join VolunteerConnect</h2>
+                    
+                    <div class="flex justify-center space-x-4 mb-8">
+                        <button id="volunteer-tab" class="tab-button active" data-type="volunteer">Register as Volunteer</button>
+                        <button id="ngo-tab" class="tab-button" data-type="ngo">Register as NGO</button>
+                    </div>
+
+                    <!-- Volunteer Registration Form -->
+                    <div id="volunteer-form-section">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Volunteer Registration</h3>
+                        <p class="text-gray-600 mb-6">Create your volunteer profile to start applying for opportunities.</p>
+                        
+                        <form id="volunteer-registration-form">
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="volunteer_full_name" class="block text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" id="volunteer_full_name" name="full_name" class="form-input" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="volunteer_email" class="block text-gray-700 mb-2">Email</label>
+                                    <input type="email" id="volunteer_email" name="email" class="form-input" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="volunteer_password" class="block text-gray-700 mb-2">Password</label>
+                                    <input type="password" id="volunteer_password" name="password" class="form-input" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="volunteer_location" class="block text-gray-700 mb-2">Location</label>
+                                    <input type="text" id="volunteer_location" name="location" class="form-input" placeholder="City, Country" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="volunteer_skills" class="block text-gray-700 mb-2">Skills</label>
+                                    <textarea id="volunteer_skills" name="skills" class="form-textarea" rows="3" placeholder="List your skills separated by commas (e.g., Teaching, Marketing, Healthcare)"></textarea>
+                                </div>
+                                
+                                <div class="pt-2">
+                                    <button type="submit" class="w-full btn-primary">
+                                        Register as Volunteer
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- NGO Registration Form -->
+                    <div id="ngo-form-section" class="hidden">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">NGO Registration</h3>
+                        <p class="text-gray-600 mb-6">Register your organization to post opportunities and connect with volunteers.</p>
+                        
+                        <form id="ngo-registration-form">
+                            <div class="space-y-4">
+                                <div>
+                                    <label for="ngo_name" class="block text-gray-700 mb-2">Organization Name</label>
+                                    <input type="text" id="ngo_name" name="ngo_name" class="form-input" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="ngo_email" class="block text-gray-700 mb-2">Organization Email</label>
+                                    <input type="email" id="ngo_email" name="ngo_email" class="form-input" required>
+                                </div>
+                                
+                                <div>
+                                    <label for="ngo_password" class="block text-gray-700 mb-2">Password (for NGO account)</label>
+                                    <input type="password" id="ngo_password" name="ngo_password" class="form-input" required>
+                                </div>
+
+                                <div>
+                                    <label for="ngo_contact_person" class="block text-gray-700 mb-2">Contact Person Name</label>
+                                    <input type="text" id="ngo_contact_person" name="ngo_contact_person" class="form-input" required>
+                                </div>
+
+                                <div>
+                                    <label for="ngo_type" class="block text-gray-700 mb-2">Type of Organization</label>
+                                    <input type="text" id="ngo_type" name="ngo_type" class="form-input" placeholder="e.g., Environmental, Education, Health" required>
+                                </div>
+
+                                <div>
+                                    <label for="ngo_website" class="block text-gray-700 mb-2">Website (Optional)</label>
+                                    <input type="url" id="ngo_website" name="ngo_website" class="form-input" placeholder="https://www.yourngo.org">
+                                </div>
+                                
+                                <div>
+                                    <label for="ngo_description" class="block text-gray-700 mb-2">Organization Description</label>
+                                    <textarea id="ngo_description" name="ngo_description" class="form-textarea" rows="4" placeholder="Briefly describe your organization's mission and activities."></textarea>
+                                </div>
+                                
+                                <div class="pt-2">
+                                    <button type="submit" class="w-full btn-primary">
+                                        Register as NGO
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="bg-green-50 p-8 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold mb-4 text-gray-800">Why Join VolunteerConnect?</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Access a global pool of passionate volunteers</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Easily post and manage your volunteer opportunities</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Streamline your volunteer recruitment process</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-600 mt-1 mr-3"></i>
+                            <span class="text-gray-700">Increase your organization's visibility and impact</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="mt-8">
+                        <div class="bg-white p-4 rounded-lg shadow-sm">
+                            <img src="https://placehold.co/400x200" alt="Diverse group of volunteers smiling and working together on a community garden project" class="w-full rounded mb-3">
+                            <p class="text-sm text-gray-600">"VolunteerConnect transformed our recruitment. We now find the right volunteers faster and more efficiently!"</p>
+                            <p class="text-sm font-medium mt-2">— Maria S., NGO Coordinator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">VolunteerConnect</h3>
+                    <p class="text-gray-400">Connecting volunteers with meaningful opportunities to make a difference in communities worldwide.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#facebook" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#twitter" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#instagram" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#linkedin" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="opportunities.html" class="text-gray-400 hover:text-white">Opportunities</a></li>
+                        <li><a href="organizations.html" class="text-gray-400 hover:text-white">NGOs</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">For Volunteers</h4>
+                    <ul class="space-y-2">
+                        <li><a href="register.html?type=volunteer" class="text-gray-400 hover:text-white">Register</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white">Login</a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-white">FAQs</a></li>
+                        <li><a href="testimonials.html" class="text-gray-400 hover:text-white">Testimonials</a></li>
+                        <li><a href="resources.html" class="text-gray-400 hover:text-white">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">For NGOs</h4>
+                    <ul class="space-y-2">
+                        <li><a href="register.html?type=ngo" class="text-gray-400 hover:text-white">Register NGO</a></li>
+                        <li><a href="post-opportunity.html" class="text-gray-400 hover:text-white">Post Opportunity</a></li>
+                        <li><a href="partnership.html" class="text-gray-400 hover:text-white">Partnership</a></li>
+                        <li><a href="resources-ngo.html" class="text-gray-400 hover:text-white">Resources</a></li>
+                        <li><a href="support.html" class="text-gray-400 hover:text-white">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2023 VolunteerConnect. All rights reserved.</p>
+                <div class="mt-4 md:mt-0">
+                    <a href="privacy.html" class="text-gray-400 hover:text-white text-sm mr-4">Privacy Policy</a>
+                    <a href="terms.html" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+<script>
+document.getElementById("volunteer-registration-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = {
+    full_name: document.getElementById("volunteer_full_name").value,
+    email: document.getElementById("volunteer_email").value,
+    password: document.getElementById("volunteer_password").value,
+    location: document.getElementById("volunteer_location").value,
+    skills: document.getElementById("volunteer_skills").value,
+  };
+  const res = await fetch("http://localhost:5000/api/register/volunteer", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(data),
+});
+
+const result = await res.json();
+if (res.ok) {
+  alert(result.message);
+  localStorage.setItem("userId", result._id); // save volunteer ID
+   localStorage.setItem("userType", "volunteer");
+  window.location.href = "volunteer.html"; // redirect to dashboard
+} else {
+  alert(result.message);
+};
+});
+ 
+document.getElementById("ngo-registration-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = {
+    ngo_name: document.getElementById("ngo_name").value,
+    ngo_email: document.getElementById("ngo_email").value,
+    ngo_password: document.getElementById("ngo_password").value,
+    contact_person: document.getElementById("ngo_contact_person").value,
+    ngo_type: document.getElementById("ngo_type").value,
+    website: document.getElementById("ngo_website").value,
+    description: document.getElementById("ngo_description").value,
+  };
+const res = await fetch("http://localhost:5000/api/register/ngo", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(data),
+});
+
+const result = await res.json();
+if (res.ok) {
+  alert(result.message);
+  localStorage.setItem("userId", result._id);   // save NGO ID
+  localStorage.setItem("userType", "ngo");      // ✅ added
+  window.location.href = "ngo.html";            // redirect to dashboard
+} else {
+  alert(result.message);
+        }});
+
+        // Toggle mobile menu
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const nav = document.querySelector('.md\\:flex.space-x-6');
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-16');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('shadow-md');
+        });
+
+        // Smooth scrolling for navigation links (if any internal anchors are used)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#') && targetId.length > 1) { // Only handle internal anchors
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Registration Form Type Switching
+        document.addEventListener('DOMContentLoaded', function() {
+            const volunteerTab = document.getElementById('volunteer-tab');
+            const ngoTab = document.getElementById('ngo-tab');
+            const volunteerFormSection = document.getElementById('volunteer-form-section');
+            const ngoFormSection = document.getElementById('ngo-form-section');
+
+            function showForm(type) {
+                if (type === 'volunteer') {
+                    volunteerFormSection.classList.remove('hidden');
+                    ngoFormSection.classList.add('hidden');
+                    volunteerTab.classList.add('active');
+                    ngoTab.classList.remove('active');
+                    // Set required for volunteer fields, remove for NGO fields
+                    volunteerFormSection.querySelectorAll('[required]').forEach(el => el.setAttribute('required', ''));
+                    ngoFormSection.querySelectorAll('[required]').forEach(el => el.removeAttribute('required'));
+                } else {
+                    ngoFormSection.classList.remove('hidden');
+                    volunteerFormSection.classList.add('hidden');
+                    ngoTab.classList.add('active');
+                    volunteerTab.classList.remove('active');
+                    // Set required for NGO fields, remove for volunteer fields
+                    ngoFormSection.querySelectorAll('[required]').forEach(el => el.setAttribute('required', ''));
+                    volunteerFormSection.querySelectorAll('[required]').forEach(el => el.removeAttribute('required'));
+                }
+            }
+
+            // Handle tab clicks
+            volunteerTab.addEventListener('click', () => showForm('volunteer'));
+            ngoTab.addEventListener('click', () => showForm('ngo'));
+
+            // Check URL parameter for initial form display
+            const urlParams = new URLSearchParams(window.location.search);
+            const formType = urlParams.get('type');
+            if (formType === 'ngo') {
+                showForm('ngo');
+            } else {
+                showForm('volunteer'); // Default to volunteer if no param or invalid param
+            }
+
+            // Basic form submission handling (for demonstration)
+            document.getElementById('volunteer-registration-form').addEventListener('submit', function(e) {
+                e.preventDefault(); // Prevent actual form submission
+
+                const fullName = document.getElementById('volunteer_full_name').value;
+                const email = document.getElementById('volunteer_email').value;
+                const password = document.getElementById('volunteer_password').value;
+                const location = document.getElementById('volunteer_location').value;
+                const skills = document.getElementById('volunteer_skills').value;
+
+                if (fullName && email && password && location) {
+                    alert('Volunteer Registration Successful!\n\n' +
+                          'Name: ' + fullName + '\n' +
+                          'Email: ' + email + '\n' +
+                          'Location: ' + location + '\n' +
+                          'Skills: ' + (skills || 'Not provided') +
+                          '\n\n(In a real app, this would send data to a server)');
+                    this.reset(); // Clear the form
+                } else {
+                    alert('Please fill in all required fields for Volunteer Registration.');
+                }
+            });
+
+            document.getElementById('ngo-registration-form').addEventListener('submit', function(e) {
+                e.preventDefault(); // Prevent actual form submission
+
+                const ngoName = document.getElementById('ngo_name').value;
+                const ngoEmail = document.getElementById('ngo_email').value;
+                const ngoPassword = document.getElementById('ngo_password').value;
+                const contactPerson = document.getElementById('ngo_contact_person').value;
+                const ngoType = document.getElementById('ngo_type').value;
+                const ngoWebsite = document.getElementById('ngo_website').value;
+                const ngoDescription = document.getElementById('ngo_description').value;
+
+                if (ngoName && ngoEmail && ngoPassword && contactPerson && ngoType) {
+                    alert('NGO Registration Successful!\n\n' +
+                          'Organization Name: ' + ngoName + '\n' +
+                          'Organization Email: ' + ngoEmail + '\n' +
+                          'Contact Person: ' + contactPerson + '\n' +
+                          'Organization Type: ' + ngoType + '\n' +
+                          'Website: ' + (ngoWebsite || 'Not provided') + '\n' +
+                          'Description: ' + (ngoDescription || 'Not provided') +
+                          '\n\n(In a real app, this would send data to a server)');
+                    this.reset(); // Clear the form
+                } else {
+                    alert('Please fill in all required fields for NGO Registration.');
+                }
+            });
+        });
+  document.addEventListener("DOMContentLoaded", () => {
+  const userId = localStorage.getItem("userId");
+  const userType = localStorage.getItem("userType");
+  const navLinks = document.querySelector(".flex.space-x-4"); // login/register buttons
+
+  if (userId && userType && navLinks) {
+    let dashboardPage = userType === "ngo" ? "ngo.html" : "volunteer.html";
+    navLinks.innerHTML = `
+      <a href="${dashboardPage}" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Dashboard</a>
+      <button id="logoutBtn" class="px-4 py-2 text-red-600 border border-red-600 rounded hover:bg-red-50 transition">Logout</button>
+    `;
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("userId");
+      localStorage.removeItem("userType");
+      window.location.href = "login.html";
+    });
+  }
+});
+    </script>
+</body>
+</html>

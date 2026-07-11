@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolunteerConnect - Volunteer Opportunities</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #2E7D32;
+            --accent: #8BC34A;
+            --light: #F1F8E9;
+            --dark: #1B5E20;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .opportunity-card {
+            border-left: 5px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer; /* Indicate clickable */
+        }
+        
+        .opportunity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .tag {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Modal specific styles */
+        #opportunity-modal {
+            background-color: rgba(0,0,0,0.5);
+        }
+        #opportunity-modal .card-image img {
+            width: 100%;
+            height: 250px; /* Fixed height for modal image */
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar bg-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-hands-helping text-green-600 text-2xl"></i>
+                <span class="text-xl font-bold text-green-600">VolunteerConnect</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-700 hover:text-green-600">Home</a>
+                <a href="opportunities.html" class="text-green-600 font-semibold">Opportunities</a>
+                <a href="organizations.html" class="text-gray-700 hover:text-green-600">Organizations</a>
+                <a href="about.html" class="text-gray-700 hover:text-green-600">About</a>
+            </div>
+            
+            <div class="flex space-x-4">
+                <a href="login.html" class="px-4 py-2 text-green-600 border border-green-600 rounded hover:bg-green-50 transition">Login</a>
+                <a href="register.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Register</a>
+            </div>
+            
+            <button class="md:hidden text-gray-700 focus:outline-none" id="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Opportunities Section -->
+    <section class="py-16 bg-gray-50" id="opportunities-section">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">Volunteer Opportunities</h2>
+                <div class="flex space-x-2">
+                    <button class="px-3 py-1 bg-green-600 text-white rounded">All</button>
+                    <button class="px-3 py-1 bg-white text-gray-700 rounded hover:bg-gray-100">Education</button>
+                    <button class="px-3 py-1 bg-white text-gray-700 rounded hover:bg-gray-100">Environment</button>
+                    <button class="px-3 py-1 bg-white text-gray-700 rounded hover:bg-gray-100">Health</button>
+                </div>
+            </div>
+            
+            <!-- Search and Filter -->
+            <div class="bg-white p-4 rounded-lg shadow-sm mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-grow">
+                        <input type="text" id="search-input" placeholder="Search opportunities..." class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    <div class="flex space-x-2">
+                        <select id="location-filter" class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="">Location</option>
+                            <option value="local">Local</option>
+                            <option value="remote">Remote</option>
+                            <option value="international">International</option>
+                            <option value="nairobi">Nairobi, Kenya</option>
+                            <option value="amazon">Amazon Rainforest</option>
+                            <option value="lagos">Lagos, Nigeria</option>
+                            <option value="new york">New York, USA</option>
+                            <option value="manila">Manila, Philippines</option>
+                        </select>
+                        <select id="skills-filter" class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="">Skills</option>
+                            <option value="teaching">Teaching</option>
+                            <option value="tech">Tech</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="physical fitness">Physical Fitness</option>
+                            <option value="organizational">Organizational</option>
+                            <option value="construction">Construction</option>
+                        </select>
+                        <button id="filter-button" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Opportunities Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Opportunity Card 1 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden" data-opportunity-id="1">
+                    <div class="card-image">
+                        <img src="https://placehold.co/600x400" alt="Volunteer teaching children in a colorful classroom setting with books and educational materials visible" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Teaching Assistants Needed</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Education</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Help teach children basic literacy skills in underserved communities.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Nairobi, Kenya
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> 3 months
+                        </div>
+                        <div class="flex justify-between items-center">
+<a href="apply.html?opportunity_id=1" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>                            <a href="#" class="text-green-600 hover:underline details-link" data-opportunity-id="1">Details</a>
+                        </div>
+                       
+
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 2 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden" data-opportunity-id="2">
+                    <div class="card-image">
+                        <img src="https://placehold.co/600x400" alt="Group of volunteers planting trees in a sunny park with gardening tools visible" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Tree Planting Initiative</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Environment</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Join our reforestation project and help combat climate change.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Amazon Rainforest
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> 2 weeks
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#" class="text-green-600 hover:underline details-link" data-opportunity-id="2">Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 3 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden" data-opportunity-id="3">
+                    <div class="card-image">
+                        <img src="https://placehold.co/600x400" alt="Medical volunteers checking blood pressure of elderly patients in a community health clinic" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Community Health Outreach</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Health</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Provide basic healthcare services to rural communities.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Remote
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> 6 months
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#" class="text-green-600 hover:underline details-link" data-opportunity-id="3">Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 4 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden" data-opportunity-id="4">
+                    <div class="card-image">
+                        <img src="https://placehold.co/600x400" alt="Computer lab with volunteers helping children learn digital literacy skills with laptops" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Digital Literacy Volunteers</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Education</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Teach basic computer skills to youth in urban centers.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Lagos, Nigeria
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> Flexible
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#" class="text-green-600 hover:underline details-link" data-opportunity-id="4">Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 5 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden" data-opportunity-id="5">
+                    <div class="card-image">
+                        <img src="https://placehold.co/600x400" alt="Volunteers sorting food donations in a community food bank warehouse" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Food Bank Assistance</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Community</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Help sort and distribute food to families in need.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> New York, USA
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> Weekends
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#" class="text-green-600 hover:underline details-link" data-opportunity-id="5">Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 6 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden" data-opportunity-id="6">
+                    <div class="card-image">
+                        <img src="https://placehold.co/600x400" alt="Volunteers constructing wooden frames for houses in a habitat for humanity building site" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Home Construction Volunteers</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Shelter</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Help build affordable housing for low-income families.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Manila, Philippines
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> 1 month
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#" class="text-green-600 hover:underline details-link" data-opportunity-id="6">Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button class="px-6 py-2 border border-green-600 text-green-600 rounded-lg hover:bg-green-50 transition">
+                    Load More Opportunities
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Opportunity Details -->
+    <div id="opportunity-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg w-full max-w-3xl max-h-screen overflow-y-auto">
+            <div class="relative">
+                <button id="close-modal" class="absolute top-4 right-4 text-white bg-black bg-opacity-50 rounded-full w-8 h-8 flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="card-image">
+                    <img src="https://placehold.co/800x450" alt="Detailed view of volunteers working together in a community project setting with diverse team members" id="modal-image"/>
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800" id="modal-opportunity-title"></h3>
+                        <p class="text-gray-600" id="modal-ngo-name"></p>
+                    </div>
+                    <span class="bg-gray-100 text-gray-600 text-sm px-3 py-1 rounded-full" id="modal-category"></span>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">About the Opportunity</h4>
+                        <p class="text-gray-700 mb-4" id="modal-description"></p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">Details</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-gray-500 mt-1 mr-2 w-4"></i>
+                                <div>
+                                    <p class="font-medium">Location</p>
+                                    <p class="text-gray-600" id="modal-location"></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-gray-500 mt-1 mr-2 w-4"></i>
+                                <div>
+                                    <p class="font-medium">Duration</p>
+                                    <p class="text-gray-600" id="modal-duration"></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-calendar-alt text-gray-500 mt-1 mr-2 w-4"></i>
+                                <div>
+                                    <p class="font-medium">Start Date</p>
+                                    <p class="text-gray-600" id="modal-start-date"></p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-users text-gray-500 mt-1 mr-2 w-4"></i>
+                                <div>
+                                    <p class="font-medium">Volunteers Needed</p>
+                                    <p class="text-gray-600" id="modal-volunteers-needed"></p>
+                                </div>
+                            </div>
+                            <div>
+                                <label for="deadline" class="block text-gray-700 text-sm font-medium mb-2">
+                                   Application Deadline
+                                   </label>
+                                 <input type="date" id="deadline" name="deadline" class="form-input" required>
+                           </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-3">Requirements</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700" id="modal-requirements">
+                        <!-- Requirements will be populated by JS -->
+                    </ul>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-3">Benefits</h4>
+                    <div class="bg-green-50 p-4 rounded-lg" id="modal-benefits">
+                        <!-- Benefits will be populated by JS -->
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button class="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition mx-2">
+                        Apply Now
+                    </button>
+                    <button class="px-8 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition mx-2">
+                        Save for Later
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">VolunteerConnect</h3>
+                    <p class="text-gray-400">Connecting volunteers with meaningful opportunities to make a difference in communities worldwide.</p>
+                    <div class="mt-4 flex space-x-4">
+                        <a href="#facebook" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#twitter" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#instagram" class="text-gray-400 hover:text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="opportunities.html" class="text-gray-400 hover:text-white">Opportunities</a></li>
+                        <li><a href="organizations.html" class="text-gray-400 hover:text-white">NGOs</a></li>
+                        <li><a href="about.html" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="contact.html" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">For Volunteers</h4>
+                    <ul class="space-y-2">
+                        <li><a href="register.html" class="text-gray-400 hover:text-white">Register</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white">Login</a></li>
+                        <li><a href="faq.html" class="text-gray-400 hover:text-white">FAQs</a></li>
+                        <li><a href="testimonials.html" class="text-gray-400 hover:text-white">Testimonials</a></li>
+                        <li><a href="resources.html" class="text-gray-400 hover:text-white">Resources</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-sm font-semibold uppercase tracking-wider mb-4">For NGOs</h4>
+                    <ul class="space-y-2">
+                        <li><a href="register.html" class="text-gray-400 hover:text-white">Register NGO</a></li>
+                        <li><a href="post-opportunity.html" class="text-gray-400 hover:text-white">Post Opportunity</a></li>
+                        <li><a href="partnership.html" class="text-gray-400 hover:text-white">Partnership</a></li>
+                        <li><a href="resources-ngo.html" class="text-gray-400 hover:text-white">Resources</a></li>
+                        <li><a href="support.html" class="text-gray-400 hover:text-white">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2023 VolunteerConnect. All rights reserved.</p>
+                <div class="mt-4 md:mt-0">
+                    <a href="privacy.html" class="text-gray-400 hover:text-white text-sm mr-4">Privacy Policy</a>
+                    <a href="terms.html" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Toggle mobile menu
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const nav = document.querySelector('.md\\:flex.space-x-6');
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-16');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('shadow-md');
+        });
+
+        // Opportunity modal functionality
+        const modal = document.getElementById('opportunity-modal');
+        const closeModal = document.getElementById('close-modal');
+        const detailsLinks = document.querySelectorAll('.details-link');
+        const opportunityCards = document.querySelectorAll('.opportunity-card');
+        
+        // Dummy data for modal content (in a real app, this would come from an API)
+        const opportunitiesData = {
+            '1': {
+                image: 'https://placehold.co/800x450',
+                title: 'Teaching Assistants Needed',
+                ngo: 'Education for All',
+                category: 'Education',
+                description: "We're looking for passionate volunteers to assist with teaching basic literacy and numeracy skills to children in underserved communities. Volunteers will work alongside local teachers to provide additional support and attention to students.",
+                location: 'Nairobi, Kenya',
+                duration: '3 months (minimum 8 weeks)',
+                startDate: 'July 15, 2023 (flexible)',
+                volunteersNeeded: '5 more volunteers',
+                requirements: [
+                    'Basic teaching experience or training (can be informal)',
+                    'Patience and enthusiasm for working with children',
+                    'Ability to commit for the full program duration',
+                    'Cultural sensitivity and adaptability',
+                    'Background check clearance (will be arranged)'
+                ],
+                benefits: [
+                    { icon: 'fas fa-home', title: 'Accommodation', text: 'Shared volunteer house with basic amenities' },
+                    { icon: 'fas fa-utensils', title: 'Meals', text: 'Breakfast and dinner provided' },
+                    { icon: 'fas fa-certificate', title: 'Certificate', text: 'Upon successful completion' }
+                ]
+            },
+            '2': {
+                image: 'https://placehold.co/800x450',
+                title: 'Tree Planting Initiative',
+                ngo: 'Green Earth Initiative',
+                category: 'Environment',
+                description: 'Join our reforestation project and help combat climate change by planting trees in critical areas.',
+                location: 'Amazon Rainforest',
+                duration: '2 weeks',
+                startDate: 'August 1, 2023',
+                volunteersNeeded: '10 more volunteers',
+                requirements: [
+                    'Physical fitness',
+                    'Willingness to work outdoors',
+                    'Team player',
+                    'Enthusiasm for environmental conservation'
+                ],
+                benefits: [
+                    { icon: 'fas fa-campground', title: 'Accommodation', text: 'Camping facilities provided' },
+                    { icon: 'fas fa-utensils', title: 'Meals', text: 'All meals provided' },
+                    { icon: 'fas fa-leaf', title: 'Impact', text: 'Direct contribution to climate action' }
+                ]
+            },
+            '3': {
+                image: 'https://placehold.co/800x450',
+                title: 'Community Health Outreach',
+                ngo: 'HealthBridge',
+                category: 'Health',
+                description: 'Provide basic healthcare services, health education, and medical screenings to rural communities lacking access to medical facilities.',
+                location: 'Remote Villages',
+                duration: '6 months',
+                startDate: 'September 1, 2023',
+                volunteersNeeded: '3 more volunteers',
+                requirements: [
+                    'Medical background (nurses, doctors, paramedics, medical students)',
+                    'Good communication skills',
+                    'Adaptability to challenging environments',
+                    'First aid certification'
+                ],
+                benefits: [
+                    { icon: 'fas fa-hospital', title: 'Experience', text: 'Valuable clinical experience in underserved areas' },
+                    { icon: 'fas fa-bed', title: 'Accommodation', text: 'Local guesthouse or community housing' },
+                    { icon: 'fas fa-certificate', title: 'Certificate', text: 'Professional development certificate' }
+                ]
+            },
+            '4': {
+                image: 'https://placehold.co/800x450',
+                title: 'Digital Literacy Volunteers',
+                ngo: 'Tech for Good',
+                category: 'Education',
+                description: 'Teach basic computer skills, internet safety, and digital literacy to youth and adults in urban community centers.',
+                location: 'Lagos, Nigeria',
+                duration: 'Flexible (min. 2 hours/week)',
+                startDate: 'Ongoing',
+                volunteersNeeded: '8 more volunteers',
+                requirements: [
+                    'Proficiency in basic computer skills',
+                    'Patience and good teaching skills',
+                    'Experience with various operating systems and software',
+                    'Passion for empowering communities through technology'
+                ],
+                benefits: [
+                    { icon: 'fas fa-laptop-code', title: 'Skill Development', text: 'Enhance your teaching and tech skills' },
+                    { icon: 'fas fa-network-wired', title: 'Networking', text: 'Connect with tech professionals and community leaders' },
+                    { icon: 'fas fa-certificate', title: 'Certificate', text: 'Certificate of participation' }
+                ]
+            },
+            '5': {
+                image: 'https://placehold.co/800x450',
+                title: 'Food Bank Assistance',
+                ngo: 'Community Aid',
+                category: 'Community',
+                description: 'Assist with sorting, packing, and distributing food donations to families and individuals experiencing food insecurity.',
+                location: 'New York, USA',
+                duration: 'Weekends (flexible shifts)',
+                startDate: 'Ongoing',
+                volunteersNeeded: 'Many volunteers needed',
+                requirements: [
+                    'Ability to lift moderate weights',
+                    'Good organizational skills',
+                    'Team player',
+                    'Reliability and punctuality'
+                ],
+                benefits: [
+                    { icon: 'fas fa-heart', title: 'Direct Impact', text: 'Directly help feed hungry families' },
+                    { icon: 'fas fa-users', title: 'Community Building', text: 'Work with a diverse group of volunteers' },
+                    { icon: 'fas fa-hand-holding-heart', title: 'Gratitude', text: 'Experience the appreciation of the community' }
+                ]
+            },
+            '6': {
+                image: 'https://placehold.co/800x450',
+                title: 'Home Construction Volunteers',
+                ngo: 'Habitat for Humanity',
+                category: 'Shelter',
+                description: 'Help build affordable housing for low-income families, contributing to safe and stable housing solutions.',
+                location: 'Manila, Philippines',
+                duration: '1 month',
+                startDate: 'October 1, 2023',
+                volunteersNeeded: '7 more volunteers',
+                requirements: [
+                    'No prior construction experience required (training provided)',
+                    'Willingness to learn and work hard',
+                    'Physical stamina',
+                    'Safety consciousness'
+                ],
+                benefits: [
+                    { icon: 'fas fa-hammer', title: 'New Skills', text: 'Learn basic construction and carpentry skills' },
+                    { icon: 'fas fa-house-user', title: 'Tangible Impact', text: 'See the direct result of your efforts' },
+                    { icon: 'fas fa-globe', title: 'Cultural Exchange', text: 'Immerse yourself in local culture' }
+                ]
+            }
+        };
+
+        function openOpportunityModal(opportunityId) {
+            const data = opportunitiesData[opportunityId];
+
+            if (data) {
+                document.getElementById('modal-image').src = data.image;
+                document.getElementById('modal-opportunity-title').textContent = data.title;
+                document.getElementById('modal-ngo-name').textContent = data.ngo;
+                document.getElementById('modal-category').textContent = data.category;
+                document.getElementById('modal-description').textContent = data.description;
+                document.getElementById('modal-location').textContent = data.location;
+                document.getElementById('modal-duration').textContent = data.duration;
+                document.getElementById('modal-start-date').textContent = data.startDate;
+                document.getElementById('modal-volunteers-needed').textContent = data.volunteersNeeded;
+                 document.getElementById('modal-deadline').textContent = data.deadline;
+
+                // Populate requirements
+                const requirementsList = document.getElementById('modal-requirements');
+                requirementsList.innerHTML = '';
+                data.requirements.forEach(req => {
+                    const li = document.createElement('li');
+                    li.textContent = req;
+                    requirementsList.appendChild(li);
+                });
+
+                // Populate benefits
+                const benefitsContainer = document.getElementById('modal-benefits');
+                benefitsContainer.innerHTML = ''; // Clear existing benefits
+                data.benefits.forEach(benefit => {
+                    const div = document.createElement('div');
+                    div.classList.add('flex', 'items-start', 'mb-3');
+                    div.innerHTML = `
+                        <i class="${benefit.icon} text-green-600 mt-1 mr-3"></i>
+                        <div>
+                            <p class="font-medium">${benefit.title}</p>
+                            <p class="text-gray-600">${benefit.text}</p>
+                        </div>
+                    `;
+                    benefitsContainer.appendChild(div);
+                });
+
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Event listener for "Details" links
+        detailsLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); // Prevent default link behavior
+                const opportunityId = this.dataset.opportunityId;
+                openOpportunityModal(opportunityId);
+            });
+        });
+
+        // Event listener for clicking anywhere on the opportunity card (except "Apply Now" link)
+        opportunityCards.forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Check if the click target is NOT an 'Apply Now' link
+                if (!e.target.closest('a[href="apply.html"]')) {
+                    const opportunityId = this.dataset.opportunityId;
+                    openOpportunityModal(opportunityId);
+                }
+            });
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Smooth scrolling for navigation links (if any internal anchors are used)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#') && targetId.length > 1) { // Only handle internal anchors
+                    e.preventDefault();
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Get filter elements
+        const searchInput = document.getElementById('search-input');
+        const locationFilter = document.getElementById('location-filter');
+        const skillsFilter = document.getElementById('skills-filter');
+        const filterButton = document.getElementById('filter-button');
+        const opportunityGrid = document.querySelector('.grid.md\\:grid-cols-2.lg\\:grid-cols-3.gap-6'); // Get the grid container
+
+        // Function to filter opportunities
+        function filterOpportunities() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const selectedLocation = locationFilter.value.toLowerCase();
+            const selectedSkill = skillsFilter.value.toLowerCase();
+
+            opportunityCards.forEach(card => {
+                const opportunityId = card.dataset.opportunityId;
+                const data = opportunitiesData[opportunityId];
+
+                if (!data) return; // Skip if no data found for this card
+
+                const title = data.title.toLowerCase();
+                const description = data.description.toLowerCase();
+                const category = data.category.toLowerCase();
+                const location = data.location.toLowerCase();
+                const requirements = data.requirements.map(req => req.toLowerCase()).join(' '); // Join requirements for skill search
+
+                let matchesSearch = true;
+                if (searchTerm) {
+                    matchesSearch = title.includes(searchTerm) ||
+                                    description.includes(searchTerm) ||
+                                    category.includes(searchTerm) ||
+                                    location.includes(searchTerm) ||
+                                    requirements.includes(searchTerm);
+                }
+
+                let matchesLocation = true;
+                if (selectedLocation) { 
+                    matchesLocation = location.includes(selectedLocation);
+                }
+
+                let matchesSkill = true;
+                if (selectedSkill) { 
+                    matchesSkill = requirements.includes(selectedSkill);
+                }
+
+                if (matchesSearch && matchesLocation && matchesSkill) {
+                    card.style.display = ''; // Show the card
+                } else {
+                    card.style.display = 'none'; // Hide the card
+                }
+            });
+        }
+
+        // Event Listeners for filtering
+        filterButton.addEventListener('click', filterOpportunities);
+        searchInput.addEventListener('keyup', filterOpportunities); // Filter as user types
+        locationFilter.addEventListener('change', filterOpportunities);
+        skillsFilter.addEventListener('change', filterOpportunities);
+
+        // Initial filter on page load (optional, if you want to apply default filters)
+        // filterOpportunities();
+    </script><script>
+document.addEventListener("DOMContentLoaded", () => {
+  const userId = localStorage.getItem("userId");
+  const userType = localStorage.getItem("userType");
+  const navLinks = document.querySelector(".flex.space-x-4");
+
+  if (userId && userType && navLinks) {
+    let dashboardPage = userType === "ngo" ? "ngo.html" : "volunteer.html";
+    navLinks.innerHTML = `
+      <a href="${dashboardPage}" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Dashboard</a>
+      <button id="logoutBtn" class="px-4 py-2 text-red-600 border border-red-600 rounded hover:bg-red-50 transition">Logout</button>
+    `;
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("userId");
+      localStorage.removeItem("userType");
+      window.location.href = "login.html";
+    });
+  }
+});
+</script>
+<script>
+async function loadActiveOpportunities() {
+  try {
+    const res = await fetch("/api/opportunities/active");
+    const opportunities = await res.json();
+
+    const container = document.getElementById("opportunities-grid");
+    container.innerHTML = "";
+
+    if (opportunities.length === 0) {
+      container.innerHTML = `<p class="text-gray-600">No active opportunities available right now.</p>`;
+      return;
+    }
+
+    opportunities.forEach(op => {
+      container.innerHTML += `
+        <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden">
+          <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold text-gray-800">${op.title}</h3>
+              <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">${op.category}</span>
+            </div>
+            <p class="text-gray-600 mb-4">${op.description.substring(0, 100)}...</p>
+            <div class="flex items-center text-sm text-gray-500 mb-4">
+              <i class="fas fa-map-marker-alt mr-2"></i> ${op.location}
+              <span class="mx-2">•</span>
+              <i class="fas fa-clock mr-2"></i> ${op.duration}
+            </div>
+            <div class="flex justify-between items-center">
+              <button class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</button>
+              <span class="text-sm text-gray-500">Deadline: ${new Date(op.deadline).toLocaleDateString()}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  } catch (err) {
+    console.error("Error loading opportunities:", err);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", loadActiveOpportunities);
+</script>
+
+</body>
+</html>

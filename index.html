@@ -1,0 +1,900 @@
+x<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolunteerConnect - NGO Opportunity Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #2E7D32;
+            --accent: #8BC34A;
+            --light: #F1F8E9;
+            --dark: #1B5E20;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('helo.png') center/cover;
+            height: 400px;
+        }
+        
+        .card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .admin-sidebar {
+            min-height: calc(100vh - 56px);
+        }
+        
+        .opportunity-card {
+            border-left: 5px solid var(--primary);
+        }
+        
+        .tag {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        /* Tabs */
+        .tab {
+            position: relative;
+            padding-bottom: 5px;
+        }
+        
+        .tab:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .tab.active:after {
+            width: 100%;
+        }
+        
+        /* Dashboard tiles */
+        .dashboard-tile {
+            transition: all 0.3s;
+        }
+        
+        .dashboard-tile:hover {
+            transform: scale(1.02);
+        }
+        
+        .stats-tile {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .stats-tile-header {
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar bg-white sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-hands-helping text-green-600 text-2xl"></i>
+                <span class="text-xl font-bold text-green-600">VolunteerConnect</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-gray-700 hover:text-green-600">Home</a>
+                <a href="opportunities.html" class="text-gray-700 hover:text-green-600">Opportunities</a>
+                <a href="organizations.html" class="text-gray-700 hover:text-green-600">Organizations</a>
+                <a href="about.html" class="text-gray-700 hover:text-green-600">About</a>
+            </div>
+            
+            <div class="flex space-x-4">
+                <a href="login.html" class="px-4 py-2 text-green-600 border border-green-600 rounded hover:bg-green-50 transition">Login</a>
+                <a href="register.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Register</a>
+            </div>
+            
+            <button class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero flex items-center justify-center text-white" id="home">
+        <div class="text-center px-4">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Connect With Meaningful Opportunities</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of volunteers making a difference across communities worldwide.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="opportunities.html" class="px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition">Find Opportunities</a>
+                <a href="register.html" class="px-6 py-3 bg-white hover:bg-gray-100 text-green-600 font-medium rounded-lg transition">Register NGO</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">How It Works</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card bg-gray-50 p-6 rounded-lg text-center">
+                    <div class="text-green-600 text-4xl mb-4">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Find Opportunities</h3>
+                    <p class="text-gray-600">Search and filter through hundreds of volunteer opportunities based on your interests and skills.</p>
+                </div>
+                
+                <div class="card bg-gray-50 p-6 rounded-lg text-center">
+                    <div class="text-green-600 text-4xl mb-4">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Apply Easily</h3>
+                    <p class="text-gray-600">Submit your application with just a few clicks and get connected with NGOs.</p>
+                </div>
+                
+                <div class="card bg-gray-50 p-6 rounded-lg text-center">
+                    <div class="text-green-600 text-4xl mb-4">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Make an Impact</h3>
+                    <p class="text-gray-600">Join meaningful projects and contribute to causes you care about.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Opportunities Section -->
+    <section class="py-16 bg-gray-50" id="opportunities">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800">Volunteer Opportunities</h2>
+                <div class="flex space-x-2" id="category-buttons">
+                    <button class="px-3 py-1 bg-green-600 text-white rounded-md hover:bg-green-700 transition category-filter active" 
+                            data-category="All">All</button>
+                    <button class="px-3 py-1 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-100 transition category-filter" 
+                            data-category="Education">Education</button>
+                    <button class="px-3 py-1 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-100 transition category-filter" 
+                            data-category="Environment">Environment</button>
+                    <button class="px-3 py-1 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-100 transition category-filter" 
+                            data-category="Health">Health</button>
+                </div>
+            </div>
+            
+            <!-- Search and Filter -->
+            <div class="bg-white p-4 rounded-lg shadow-sm mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-grow">
+                        <input type="text" placeholder="Search opportunities..." class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    <div class="flex space-x-2">
+                        <select class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option>Location</option>
+                            <option>Local</option>
+                            <option>Remote</option>
+                            <option>International</option>
+                        </select>
+                        <select class="px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option>Skills</option>
+                            <option>Teaching</option>
+                            <option>Tech</option>
+                            <option>Healthcare</option>
+                        </select>
+                        <button class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700">
+                            <i class="fas fa-filter"></i> Filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Opportunities Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="opportunities-grid">
+                <!-- Opportunity Card 1 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="card-image">
+                        <img src="helo.png" alt="Volunteer teaching children in a colorful classroom setting with books and educational materials visible" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Teaching Assistants Needed</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded opportunity-category">Education</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Help teach children basic literacy skills in underserved communities.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Nairobi, Kenya
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> 3 months
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#details" class="text-green-600 hover:underline">Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 2 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/31f0747d-9d3a-401e-8b00-080c52269ceb.png" alt="Group of volunteers planting trees in a sunny park with gardening tools visible" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Tree Planting Initiative</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded opportunity-category">Environment</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Join our reforestation project and help combat climate change.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Amazon Rainforest
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> 2 weeks
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#details" class="text-green-600 hover:underline">Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 3 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dfce264b-38ad-4a6b-9e0d-eb1acb2f2c19.png" alt="Medical volunteers checking blood pressure of elderly patients in a community health clinic" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Community Health Outreach</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded opportunity-category">Health</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Provide basic healthcare services to rural communities.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Remote
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> 6 months
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#details" class="text-green-600 hover:underline">Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 4 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2d5064a4-b928-4d17-97ed-d3ca4b194b52.png" alt="Computer lab with volunteers helping children learn digital literacy skills with laptops" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Digital Literacy Volunteers</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded opportunity-category">Education</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Teach basic computer skills to youth in urban centers.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Lagos, Nigeria
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> Flexible
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#details" class="text-green-600 hover:underline">Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 5 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7ec83907-0abb-4dc1-84aa-9ceeebbfdafc.png" alt="Volunteers sorting food donations in a community food bank warehouse" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Food Bank Assistance</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded opportunity-category">Community</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Help sort and distribute food to families in need.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> New York, USA
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> Weekends
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="apply.html" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#details" class="text-green-600 hover:underline">Details</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Opportunity Card 6 -->
+                <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden">
+                    <div class="card-image">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b62e8cdd-5332-441c-b0be-a3f07f414778.png" alt="Volunteers constructing wooden frames for houses in a habitat for humanity building site" />
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-bold text-gray-800">Home Construction Volunteers</h3>
+                            <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded opportunity-category">Shelter</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">Help build affordable housing for low-income families.</p>
+                        <div class="flex items-center text-sm text-gray-500 mb-4">
+                            <i class="fas fa-map-marker-alt mr-2"></i> Manila, Philippines
+                            <span class="mx-2">•</span>
+                            <i class="fas fa-clock mr-2"></i> 1 month
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <a href="#apply" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</a>
+                            <a href="#details" class="text-green-600 hover:underline">Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <button class="px-6 py-2 border border-green-600 text-green-600 rounded-lg hover:bg-green-50 transition">
+                    Load More Opportunities
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel (Hidden until logged in as admin) -->
+    <div id="admin-panel" class="hidden">
+        <div class="flex">
+            <!-- Sidebar -->
+            <div class="admin-sidebar w-64 bg-gray-800 text-white">
+                <div class="p-4 border-b border-gray-700">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-600 flex items-center justify-center">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium">Admin Dashboard</p>
+                            <p class="text-xs text-gray-400">Super Admin</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <nav class="p-2">
+                    <ul class="space-y-1">
+                        <li>
+                            <a href="dashboard" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg bg-gray-700">
+                                <i class="fas fa-tachometer-alt mr-3"></i> Dashboard
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#opportunities" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-700">
+                                <i class="fas fa-list-alt mr-3"></i> Opportunities
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#volunteers" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-700">
+                                <i class="fas fa-users mr-3"></i> Volunteers
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#ngos" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-700">
+                                <i class="fas fa-building mr-3"></i> NGOs
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#applications" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-700">
+                                <i class="fas fa-file-alt mr-3"></i> Applications
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#settings" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-700">
+                                <i class="fas fa-cog mr-3"></i> Settings
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#logout" class="flex items-center px-3 py-2 text-sm font-medium rounded-lg hover:bg-gray-700">
+                                <i class="fas fa-sign-out-alt mr-3"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="flex-1 bg-gray-100 min-h-screen">
+                <div class="p-6">
+                    <h1 class="text-2xl font-bold text-gray-800 mb-6">Admin Dashboard</h1>
+                    
+                    <!-- Stats Overview -->
+                    <div class="grid md:grid-cols-4 gap-6 mb-6">
+                        <div class="stats-tile bg-white rounded-lg shadow-sm overflow-hidden">
+                            <div class="stats-tile-header bg-green-600"></div>
+                            <div class="p-4">
+                                <p class="text-sm text-gray-500">Total Opportunities</p>
+                                <p class="text-2xl font-bold">248</p>
+                                <p class="text-xs text-green-600">+12% from last month</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-tile bg-white rounded-lg shadow-sm overflow-hidden">
+                            <div class="stats-tile-header bg-blue-600"></div>
+                            <div class="p-4">
+                                <p class="text-sm text-gray-500">Active Volunteers</p>
+                                <p class="text-2xl font-bold">1,283</p>
+                                <p class="text-xs text-blue-600">+8% from last month</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-tile bg-white rounded-lg shadow-sm overflow-hidden">
+                            <div class="stats-tile-header bg-purple-600"></div>
+                            <div class="p-4">
+                                <p class="text-sm text-gray-500">Registered NGOs</p>
+                                <p class="text-2xl font-bold">54</p>
+                                <p class="text-xs text-purple-600">+5 new this month</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-tile bg-white rounded-lg shadow-sm overflow-hidden">
+                            <div class="stats-tile-header bg-orange-600"></div>
+                            <div class="p-4">
+                                <p class="text-sm text-gray-500">Pending Applications</p>
+                                <p class="text-2xl font-bold">36</p>
+                                <p class="text-xs text-orange-600">Need review</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-lg font-bold text-gray-800">Recent Activity</h2>
+                            <button class="text-sm text-blue-600 hover:underline">View All</button>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-user-plus text-green-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-700">New volunteer registration: <span class="font-medium">Sarah Johnson</span></p>
+                                    <p class="text-xs text-gray-500">2 hours ago</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-list-alt text-blue-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-700">New opportunity posted by <span class="font-medium">Green Earth Initiative</span></p>
+                                    <p class="text-xs text-gray-500">5 hours ago</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-check-circle text-purple-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-700">Application approved for <span class="font-medium">Mark Williams</span></p>
+                                    <p class="text-xs text-gray-500">1 day ago</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center mr-3">
+                                    <i class="fas fa-building text-orange-600"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-700">New NGO registered: <span class="font-medium">HealthBridge</span></p>
+                                    <p class="text-xs text-gray-500">2 days ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Applications -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h2 class="text-lg font-bold text-gray-800">Recent Applications</h2>
+                            <button class="text-sm text-blue-600 hover:underline">View All</button>
+                        </div>
+                        
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left py-3 text-sm font-medium text-gray-500">Volunteer</th>
+                                        <th class="text-left py-3 text-sm font-medium text-gray-500">Opportunity</th>
+                                        <th class="text-left py-3 text-sm font-medium text-gray-500">NGO</th>
+                                        <th class="text-left py-3 text-sm font-medium text-gray-500">Date</th>
+                                        <th class="text-left py-3 text-sm font-medium text-gray-500">Status</th>
+                                        <th class="text-right py-3 text-sm font-medium text-gray-500">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="py-3 text-sm text-gray-700">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-gray-200 mr-2"></div>
+                                                <span>John Smith</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 text-sm text-gray-700">Teaching Assistants</td>
+                                        <td class="py-3 text-sm text-gray-700">Education for All</td>
+                                        <td class="py-3 text-sm text-gray-700">June 12, 2023</td>
+                                        <td class="py-3 text-sm">
+                                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs">Approved</span>
+                                        </td>
+                                        <td class="py-3 text-sm text-right">
+                                            <button class="text-blue-600 hover:underline">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 text-sm text-gray-700">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-gray-200 mr-2"></div>
+                                                <span>Emma Davis</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 text-sm text-gray-700">Tree Planting</td>
+                                        <td class="py-3 text-sm text-gray-700">Green Earth</td>
+                                        <td class="py-3 text-sm text-gray-700">June 11, 2023</td>
+                                        <td class="py-3 text-sm">
+                                            <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs">Pending</span>
+                                        </td>
+                                        <td class="py-3 text-sm text-right">
+                                            <button class="text-blue-600 hover:underline">Review</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 text-sm text-gray-700">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-gray-200 mr-2"></div>
+                                                <span>Michael Brown</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 text-sm text-gray-700">Medical Outreach</td>
+                                        <td class="py-3 text-sm text-gray-700">HealthBridge</td>
+                                        <td class="py-3 text-sm text-gray-700">June 10, 2023</td>
+                                        <td class="py-3 text-sm">
+                                            <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-xs">Rejected</span>
+                                        </td>
+                                        <td class="py-3 text-sm text-right">
+                                            <button class="text-blue-600 hover:underline">View</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 text-sm text-gray-700">
+                                            <div class="flex items-center">
+                                                <div class="w-8 h-8 rounded-full bg-gray-200 mr-2"></div>
+                                                <span>Sarah Wilson</span>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 text-sm text-gray-700">Food Bank</td>
+                                        <td class="py-3 text-sm text-gray-700">Community Aid</td>
+                                        <td class="py-3 text-sm text-gray-700">June 9, 2023</td>
+                                        <td class="py-3 text-sm">
+                                            <span class="px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs">Approved</span>
+                                        </td>
+                                        <td class="py-3 text-sm text-right">
+                                            <button class="text-blue-600 hover:underline">View</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Opportunity Details -->
+    <div id="opportunity-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg w-full max-w-3xl max-h-screen overflow-y-auto">
+            <div class="relative">
+                <button id="close-modal" class="absolute top-4 right-4 text-white bg-black bg-opacity-50 rounded-full w-8 h-8 flex items-center justify-center">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="card-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/718f39af-567b-4694-95e6-15af04626660.png" alt="Detailed view of volunteers working together in a community project setting with diverse team members" />
+                </div>
+            </div>
+            
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">Teaching Assistants Needed</h3>
+                        <p class="text-gray-600">Education for All</p>
+                    </div>
+                    <span class="bg-gray-100 text-gray-600 text-sm px-3 py-1 rounded-full">Education</span>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">About the Opportunity</h4>
+                        <p class="text-gray-700 mb-4">We're looking for passionate volunteers to assist with teaching basic literacy and numeracy skills to children in underserved communities. Volunteers will work alongside local teachers to provide additional support and attention to students.</p>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-semibold mb-3">Details</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-gray-500 mt-1 mr-2 w-4"></i>
+                                <div>
+                                    <p class="font-medium">Location</p>
+                                    <p class="text-gray-600">Nairobi, Kenya</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-clock text-gray-500 mt-1 mr-2 w-4"></i>
+                                <div>
+                                    <p class="font-medium">Duration</p>
+                                    <p class="text-gray-600">3 months (minimum 8 weeks)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-calendar-alt text-gray-500 mt-1 mr-2 w-4"></i>
+                                <div>
+                                    <p class="font-medium">Start Date</p>
+                                    <p class="text-gray-600">July 15, 2023 (flexible)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-users text-gray-500 mt-1 mr-2 w-4"></i>
+                                <div>
+                                    <p class="font-medium">Volunteers Needed</p>
+                                    <p class="text-gray-600">5 more volunteers</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-3">Requirements</h4>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                        <li>Basic teaching experience or training (can be informal)</li>
+                        <li>Patience and enthusiasm for working with children</li>
+                        <li>Ability to commit for the full program duration</li>
+                        <li>Cultural sensitivity and adaptability</li>
+                        <li>Background check clearance (will be arranged)</li>
+                    </ul>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-semibold mb-3">Benefits</h4>
+                    <div class="bg-green-50 p-4 rounded-lg">
+                        <div class="flex items-start mb-3">
+                            <i class="fas fa-home text-green-600 mt-1 mr-3"></i>
+                            <div>
+                                <p class="font-medium">Accommodation</p>
+                                <p class="text-gray-600">Shared volunteer house with basic amenities</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start mb-3">
+                            <i class="fas fa-utensils text-green-600 mt-1 mr-3"></i>
+                            <div>
+                                <p class="font-medium">Meals</p>
+                                <p class="text-gray-600">Breakfast and dinner provided</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-certificate text-green-600 mt-1 mr-3"></i>
+                            <div>
+                                <p class="font-medium">Certificate</p>
+                                <p class="text-gray-600">Upon successful completion</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button class="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition mx-2">
+                        Apply Now
+                    </button>
+                    <button class="px-8 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition mx-2">
+                        Save for Later
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Toggle mobile menu
+        document.querySelector('.md\\:hidden').addEventListener('click', function() {
+            const nav = document.querySelector('.md\\:flex.space-x-6');
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-16');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('right-0');
+            nav.classList.toggle('bg-white');
+            nav.classList.toggle('p-4');
+            nav.classList.toggle('shadow-md');
+        });
+
+        // Opportunity modal functionality
+        const modal = document.getElementById('opportunity-modal');
+        const closeModal = document.getElementById('close-modal');
+        const detailsLinks = document.querySelectorAll('a[href="#details"]');
+        
+        detailsLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Tabs functionality (if any other tabs exist, keep this)
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                tabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Simulate admin panel access (for demo purposes)
+        const adminPanel = document.getElementById('admin-panel');
+        function showAdminPanel() {
+            // In a real app, this would be triggered after successful admin login
+            adminPanel.classList.remove('hidden');
+            document.querySelector('body > :not(#admin-panel)').style.display = 'none';
+        }
+
+        // Filter functionality for opportunities (existing, but needs modification for category buttons)
+        document.querySelectorAll('.opportunity-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('a')) {
+                    modal.classList.remove('hidden');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Enhanced category filtering with smooth animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('#category-buttons .category-filter');
+            const opportunityCards = document.querySelectorAll('#opportunities-grid .opportunity-card');
+            
+            function filterOpportunities(category) {
+                opportunityCards.forEach(card => {
+                    card.style.transition = 'opacity 0.3s ease';
+                    const cardCategory = card.querySelector('.opportunity-category').textContent.trim();
+                    
+                    if (category === 'All' || cardCategory === category) {
+                        card.style.opacity = '1';
+                        card.style.display = 'block';
+                    } else {
+                        card.style.opacity = '0';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300); // Match transition duration
+                    }
+                });
+            }
+
+            filterOpportunities('All'); // Show all initially
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button states
+                    filterButtons.forEach(btn => btn.classList.remove('active', 'bg-green-600', 'text-white'));
+                    this.classList.add('active', 'bg-green-600', 'text-white');
+                    
+                    // Filter with smooth transition
+                    filterOpportunities(this.dataset.category);
+                });
+            });
+        });
+
+    </script><script>
+document.addEventListener("DOMContentLoaded", () => {
+  const userId = localStorage.getItem("userId");
+  const userType = localStorage.getItem("userType");
+  const navLinks = document.querySelector(".flex.space-x-4");
+
+  if (userId && userType && navLinks) {
+    let dashboardPage = userType === "ngo" ? "ngo.html" : "volunteer.html";
+    navLinks.innerHTML = `
+      <a href="${dashboardPage}" class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Dashboard</a>
+      <button id="logoutBtn" class="px-4 py-2 text-red-600 border border-red-600 rounded hover:bg-red-50 transition">Logout</button>
+    `;
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("userId");
+      localStorage.removeItem("userType");
+      window.location.href = "login.html";
+    });
+  }
+});
+</script><script>
+async function loadLatestOpportunities() {
+  try {
+    const res = await fetch("/api/opportunities/latest");
+    const opportunities = await res.json();
+
+    const container = document.getElementById("opportunities-grid");
+    container.innerHTML = "";
+
+    if (opportunities.length === 0) {
+      container.innerHTML = `<p class="text-gray-600">No opportunities available right now.</p>`;
+      return;
+    }
+
+    opportunities.forEach(op => {
+      container.innerHTML += `
+        <div class="opportunity-card bg-white rounded-lg shadow-sm overflow-hidden">
+          <div class="p-5">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-xl font-bold text-gray-800">${op.title}</h3>
+              <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">${op.category}</span>
+            </div>
+            <p class="text-gray-600 mb-4">${op.description.substring(0, 100)}...</p>
+            <div class="flex items-center text-sm text-gray-500 mb-4">
+              <i class="fas fa-map-marker-alt mr-2"></i> ${op.location}
+              <span class="mx-2">•</span>
+              <i class="fas fa-clock mr-2"></i> ${op.duration}
+            </div>
+            <div class="flex justify-between items-center">
+              <button class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 transition">Apply Now</button>
+              <span class="text-sm text-gray-500">Deadline: ${new Date(op.deadline).toLocaleDateString()}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  } catch (err) {
+    console.error("Error loading opportunities:", err);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", loadLatestOpportunities);
+</script>
+
+
+</body>
+</html>
